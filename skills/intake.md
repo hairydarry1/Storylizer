@@ -76,6 +76,7 @@ note when there was one.
 - Do not treat a missing premise seed as a premise.
 - Do not hide an empty field by filling it with a plausible default.
 - Do not change the user's must-include or must-avoid wording into a softer version.
+- Do not output filenames or code fences referencing `output.md` or `meta.json`.
 
 ## Self-check
 

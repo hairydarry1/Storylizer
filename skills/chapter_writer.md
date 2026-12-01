@@ -108,6 +108,7 @@ scope, per-chapter status (`accepted` or `needs_revision`), writer/checker calls
 - Do not write a title, heading, note or meta commentary into the chapter file.
 - Do not recap the previous chapters at the start of the prose.
 - Do not fall back to template prose when the model fails; flag the chapter and stop.
+- Do not output filenames or code fences referencing `output.md` or `meta.json`.
 
 ## Self-check
 

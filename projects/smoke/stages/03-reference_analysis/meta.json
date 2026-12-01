@@ -1,0 +1,71 @@
+{
+  "stage": "03-reference_analysis",
+  "skill": "reference_analysis",
+  "model_tier": "writer",
+  "human_gate": null,
+  "approved": false,
+  "started_at": "2026-12-01T12:02:03+00:00",
+  "adapter": {
+    "adapter": "openai_compatible",
+    "tiers": {
+      "planner": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "writer": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "checker": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "calls_today": 4,
+    "call_limit": 60
+  },
+  "notes": [
+    "stage 02-market_research has no comparables; reference list is genre-only",
+    "model call failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120.0)"
+  ],
+  "files": [
+    "output.md",
+    "meta.json"
+  ],
+  "comparables": [],
+  "market_source": "stages/02-market_research/output.md",
+  "search": {
+    "adapter": "stub",
+    "details": {
+      "adapter": "stub",
+      "canned_results": 0,
+      "queries": 0
+    },
+    "queries": [
+      "cozy fantasy reader reviews pacing ending",
+      "cozy fantasy set pieces structure"
+    ],
+    "results": [],
+    "count": 0
+  },
+  "source_policy": "snippets only; no page fetch; no book text stored",
+  "set_pieces": [
+    "the community is the real subject, and the victim is an outsider or a nuisance",
+    "the amateur sleuth has a trade that gives access to secrets",
+    "violence stays off the page and order is restored",
+    "food, weather and small-town routine carry the comfort"
+  ],
+  "status": "done",
+  "finished_at": "2026-12-01T12:04:11+00:00",
+  "calls": {
+    "run": 1,
+    "today": 5,
+    "limit": 60
+  }
+}

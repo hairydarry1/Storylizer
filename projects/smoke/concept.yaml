@@ -1,11 +1,11 @@
 # Concept brief. Fill this in, then let the pipeline stages run in order.
 slug: smoke
 working_title: ""
-genre: ""
+genre: "cozy fantasy"
 tone_dial: 1          # 0 cozy .. 3 action-comedy
-audience: ""
-target_words: 60000
+audience: "adult fantasy readers"
+target_words: 15000
 pen_name: ""
-premise_seed: ""
+premise_seed: "A burned-out city clerk inherits a failing apiary in a village that has fallen off every map."
 must_include: []
 must_avoid: []

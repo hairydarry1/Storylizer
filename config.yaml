@@ -24,7 +24,7 @@ adapters:
   llm:
     type: openai_compatible
     options:
-      timeout: 120
+      timeout: 300
       providers:
         planner:
           base_url: https://generativelanguage.googleapis.com/v1beta/openai
@@ -36,15 +36,15 @@ adapters:
           api_key_env: GEMINI_API_KEY
         checker:
           base_url: https://generativelanguage.googleapis.com/v1beta/openai
-          model: gemini-3.8-flash
+          model: gemini-3.6-flash
           api_key_env: GEMINI_API_KEY
 
   search:
     type: stub
     options:
-      timeout: 120
+      timeout: 300
       retries: 5
-      backoff: 2
+      backoff: 3
       max_backoff: 60
       results: []
       

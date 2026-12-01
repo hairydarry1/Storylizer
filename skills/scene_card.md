@@ -69,6 +69,7 @@ scene count. The writer never starts a scene without knowing what changes in it.
 - Do not restate the goal as the turn; the turn must change something.
 - Do not accept the wrong number of scenes.
 - Do not fall back to derived cards when the model fails; fail the stage and say why.
+- Do not output filenames or code fences referencing `output.md` or `meta.json`.
 
 ## Self-check
 

@@ -1,3 +1,58 @@
 {
-  "rolls": []
+  "rolls": [
+    {
+      "stage": "08-character_creation",
+      "key": "protagonist_given_name",
+      "table": "names_given",
+      "value": "Ceigreihein",
+      "seed": 85543570662653369801629804525745292692476814575747030076564114687249980041759,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    },
+    {
+      "stage": "08-character_creation",
+      "key": "protagonist_family_name",
+      "table": "names_family",
+      "value": "Pofall",
+      "seed": 84061530205254260448364440353493348026098963933584028651244835713507708339682,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    },
+    {
+      "stage": "08-character_creation",
+      "key": "quirk",
+      "table": "quirks",
+      "value": "quotes weather reports as if they were poetry",
+      "seed": 90565352183425220067697169442594069553320988569004684780328740816170693632694,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    },
+    {
+      "stage": "08-character_creation",
+      "key": "flaw",
+      "table": "flaws",
+      "value": "avoids the one conversation that matters",
+      "seed": 105812643981318585183303331904932489172160337793526080599374641272786055600225,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    },
+    {
+      "stage": "08-character_creation",
+      "key": "talent",
+      "table": "talents",
+      "value": "makes ordinary food taste like an occasion",
+      "seed": 69494714769553800222121965234008138067803961123444345182395044697362584756447,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    },
+    {
+      "stage": "08-character_creation",
+      "key": "setting_custom",
+      "table": "setting_customs",
+      "value": "every roof carries a stone from the road it faces",
+      "seed": 73750740564016263487250862054552969299132690429553196875963884606693920443833,
+      "locked": false,
+      "timestamp": "2026-12-01T12:08:17+00:00"
+    }
+  ]
 }

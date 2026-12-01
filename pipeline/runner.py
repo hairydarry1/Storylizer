@@ -19,6 +19,7 @@ import yaml
 from . import schemas
 from .adapters import (
     TIER_NAMES,
+    AdapterError,
     LLMAdapter,
     SearchAdapter,
     TieredLLMAdapter,
@@ -712,7 +713,7 @@ def run_stage(
             skill, concept, roll_result.rolls, upstream, notes, constraints=constraints
         )
         reply = llm.complete(
-            prompt, system=skill.sections["Purpose"], model_tier=skill.model_tier, max_tokens=4000
+            prompt, system=skill.sections["Purpose"], model_tier=skill.model_tier, max_tokens=8000
         )
         cast, model_note = character_creation.cast_from_reply(reply, draft)
         if model_note:
@@ -742,7 +743,39 @@ def run_stage(
         except schemas.SchemaError as exc:
             raise StoryError(f"invalid cast at {cast_path}: {exc}") from exc
 
-        report = ensemble.check_ensemble(cast, llm)
+        try:
+            report = ensemble.check_ensemble(cast, llm)
+        except AdapterError as exc:
+            status = FAILED
+            meta["error"] = f"ensemble check failed: {exc}"
+            meta["status"] = status
+            meta["notes"] = [f"ensemble check failed: {exc}"]
+            meta["files"] = ["output.md", "meta.json"]
+            return RunResult(
+                stage=stage,
+                status=status,
+                output_path=directory / "output.md",
+                meta_path=meta_path,
+                meta=meta,
+                notes=notes,
+                issues=[],
+            )
+        except Exception as exc:
+            status = FAILED
+            meta["error"] = f"ensemble check failed: {exc}"
+            meta["status"] = status
+            meta["notes"] = [f"ensemble check failed: {exc}"]
+            meta["files"] = ["output.md", "meta.json"]
+            return RunResult(
+                stage=stage,
+                status=status,
+                output_path=directory / "output.md",
+                meta_path=meta_path,
+                meta=meta,
+                notes=notes,
+                issues=[],
+            )
+
         issues = list(report.issues)
         notes.extend(report.notes)
         output_text = ensemble.render_ensemble(cast, report, notes)
@@ -1002,9 +1035,65 @@ def run_stage(
             f"```yaml\n{yaml.safe_dump(dict(concept), sort_keys=False)}```\n\n"
             f"Earlier stage outputs:\n{upstream or '(none yet)'}\n"
         )
-        output_text = llm.complete(
-            prompt, system=skill.sections["Purpose"], model_tier=skill.model_tier, max_tokens=4000
-        )
+        try:
+            output_text = llm.complete(
+                prompt, system=skill.sections["Purpose"], model_tier=skill.model_tier, max_tokens=8000
+            )
+        except AdapterError as exc:
+            status = FAILED
+            meta["error"] = f"model call failed: {exc}"
+            meta["status"] = status
+            meta["files"] = ["output.md", "meta.json"]
+            output_path = directory / "output.md"
+            output_path.write_text("(model call failed)\n", encoding="utf-8")
+            meta_path = _write_meta(directory, meta)
+            state = stage_state(project, stage)
+            return RunResult(
+                stage=stage,
+                status=status,
+                output_path=output_path,
+                meta_path=meta_path,
+                meta=meta,
+                notes=notes,
+                issues=issues,
+            )
+        except Exception as exc:
+            # Non-AdapterError exceptions (e.g. network errors from requests)
+            status = FAILED
+            meta["error"] = f"model call failed: {exc}"
+            meta["status"] = status
+            meta["files"] = ["output.md", "meta.json"]
+            output_path = directory / "output.md"
+            output_path.write_text("(model call failed)\n", encoding="utf-8")
+            meta_path = _write_meta(directory, meta)
+            state = stage_state(project, stage)
+            return RunResult(
+                stage=stage,
+                status=status,
+                output_path=output_path,
+                meta_path=meta_path,
+                meta=meta,
+                notes=notes,
+                issues=issues,
+            )
+        if not output_text or not output_text.strip():
+            status = FAILED
+            meta["error"] = "model returned empty prose"
+            meta["status"] = status
+            meta["files"] = ["output.md", "meta.json"]
+            output_path = directory / "output.md"
+            output_path.write_text("(empty model response)\n", encoding="utf-8")
+            meta_path = _write_meta(directory, meta)
+            state = stage_state(project, stage)
+            return RunResult(
+                stage=stage,
+                status=status,
+                output_path=output_path,
+                meta_path=meta_path,
+                meta=meta,
+                notes=notes,
+                issues=issues,
+            )
         meta["files"] = ["output.md", "meta.json"]
 
     output_path = directory / "output.md"

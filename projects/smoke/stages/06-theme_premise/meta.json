@@ -1,0 +1,51 @@
+{
+  "stage": "06-theme_premise",
+  "skill": "theme_premise",
+  "model_tier": "planner",
+  "human_gate": null,
+  "approved": false,
+  "started_at": "2026-12-01T12:06:57+00:00",
+  "adapter": {
+    "adapter": "openai_compatible",
+    "tiers": {
+      "planner": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "writer": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "checker": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "calls_today": 7,
+    "call_limit": 60
+  },
+  "notes": [
+    "model call failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  ],
+  "files": [
+    "output.md",
+    "meta.json"
+  ],
+  "central_question": "Can you belong without being owned?",
+  "premise": "A burned-out city clerk inherits a failing apiary in a village that has fallen off every map.",
+  "pressure": "the family that benefits from the old arrangement",
+  "tone_dial": 1,
+  "status": "done",
+  "finished_at": "2026-12-01T12:07:44+00:00",
+  "calls": {
+    "run": 1,
+    "today": 8,
+    "limit": 60
+  }
+}

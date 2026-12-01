@@ -16,10 +16,14 @@ Config options:
     post            optional callable used instead of requests.post (tests)
     sleep           optional callable used instead of time.sleep (tests)
     now             optional clock for parsing Retry-After dates (tests)
+    request_extra   optional dict merged into the request body (e.g. for reasoning effort)
 
 Rate limits: 429 and 5xx responses are retried; `Retry-After` (seconds or an HTTP date) wins
 over the exponential backoff. The provider's remaining-quota headers are kept in
-`last_quota` and appended to the error when a request finally fails.
+`last_quota` and appended to the error when a request finally fails. Transient
+request exceptions (ConnectionError, Timeout, ChunkedEncodingError, DNS failures)
+are also retried. Empty replies and finish_reason: length are treated as failures
+and also retried.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any, Mapping
 
 import requests
+from requests.exceptions import ConnectionError, Timeout, ChunkedEncodingError, RequestException
 
 from .base import AdapterError, LLMAdapter
 
@@ -77,6 +82,7 @@ class OpenAICompatibleAdapter(LLMAdapter):
         self.retries = max(0, int(self.options.get("retries", 2)))
         self.backoff = max(0.0, float(self.options.get("backoff", 1.0)))
         self.max_backoff = max(0.0, float(self.options.get("max_backoff", 60)))
+        self.request_extra = dict(self.options.get("request_extra") or {})
         self._post = self.options.get("post") or requests.post
         self._sleep = self.options.get("sleep") or time.sleep
         self._now = self.options.get("now") or (lambda: datetime.now(timezone.utc).timestamp())
@@ -129,6 +135,27 @@ class OpenAICompatibleAdapter(LLMAdapter):
         pairs = ", ".join(f"{name}={value}" for name, value in self.last_quota.items())
         return f" (quota: {pairs})"
 
+    def _extract_content_and_finish_reason(self, data: dict[str, Any]) -> tuple[str | None, str | None]:
+        """Extract content and finish_reason from the response data."""
+        try:
+            choice = data["choices"][0]
+            message = choice.get("message", {})
+            content = message.get("content")
+            finish_reason = choice.get("finish_reason")
+            return content, finish_reason
+        except (KeyError, IndexError, TypeError):
+            return None, None
+
+    def _is_retryable_failure(self, content: str | None, finish_reason: str | None, attempt: int, attempts: int) -> bool:
+        """Check if a response should be retried based on content or finish_reason."""
+        # Empty content or only whitespace
+        if not content or not content.strip():
+            return attempt < attempts
+        # finish_reason: length means the response was truncated
+        if finish_reason == "length":
+            return attempt < attempts
+        return False
+
     def complete(
         self,
         prompt: str,
@@ -153,22 +180,58 @@ class OpenAICompatibleAdapter(LLMAdapter):
         payload: dict[str, Any] = {"model": model, "messages": messages}
         if max_tokens is not None:
             payload["max_tokens"] = int(max_tokens)
+        # Merge request_extra into the payload (e.g., for reasoning_effort, etc.)
+        if self.request_extra:
+            payload.update(self.request_extra)
 
         attempts = self.retries + 1
-        response = None
+        last_error: str | None = None
         for attempt in range(1, attempts + 1):
-            response = self._post(
-                f"{self.base_url}/chat/completions",
-                json=payload,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                },
-                timeout=self.timeout,
-            )
+            try:
+                response = self._post(
+                    f"{self.base_url}/chat/completions",
+                    json=payload,
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    timeout=self.timeout,
+                )
+            except (ConnectionError, Timeout, ChunkedEncodingError, RequestException) as exc:
+                last_error = str(exc)
+                if attempt < attempts:
+                    # Use exponential backoff for network errors too
+                    delay = min(self.backoff * (2 ** (attempt - 1)), self.max_backoff)
+                    self._sleep(delay)
+                    continue
+                raise AdapterError(
+                    f"model request to {self.base_url} failed: {last_error}"
+                ) from exc
+
             self._capture_quota(response)
             if response.status_code == 200:
-                break
+                try:
+                    data = response.json()
+                except ValueError as exc:
+                    raise AdapterError(f"model response from {self.base_url} was not JSON") from exc
+
+                content, finish_reason = self._extract_content_and_finish_reason(data)
+                if self._is_retryable_failure(content, finish_reason, attempt, attempts):
+                    if attempt < attempts:
+                        delay = self.backoff * (2 ** (attempt - 1))
+                        delay = min(delay, self.max_backoff)
+                        self._sleep(delay)
+                        continue
+                    raise AdapterError(
+                        f"model response from {self.base_url} was empty or truncated (finish_reason: {finish_reason})"
+                    )
+
+                if not isinstance(content, str):
+                    raise AdapterError("model response content was not text")
+
+                self.last_model = model
+                return content.strip()
+
             if _is_retryable(response.status_code) and attempt < attempts:
                 self._sleep(self._wait(response, attempt))
                 continue
@@ -178,20 +241,8 @@ class OpenAICompatibleAdapter(LLMAdapter):
                 f"{detail}{self._quota_suffix()}".strip()
             )
 
-        try:
-            data = response.json()
-        except ValueError as exc:
-            raise AdapterError(f"model response from {self.base_url} was not JSON") from exc
-
-        try:
-            text = data["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise AdapterError("model response had no choices[0].message.content") from exc
-        if not isinstance(text, str):
-            raise AdapterError("model response content was not text")
-
-        self.last_model = model
-        return text.strip()
+        # This should never be reached due to early returns/raises above
+        raise AdapterError(f"model request to {self.base_url} failed after {attempts} attempts: {last_error}")
 
     def describe(self) -> dict[str, Any]:
         return {

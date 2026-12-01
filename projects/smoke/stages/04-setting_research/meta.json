@@ -1,0 +1,65 @@
+{
+  "stage": "04-setting_research",
+  "skill": "setting_research",
+  "model_tier": "writer",
+  "human_gate": null,
+  "approved": false,
+  "started_at": "2026-12-01T12:04:11+00:00",
+  "adapter": {
+    "adapter": "openai_compatible",
+    "tiers": {
+      "planner": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "writer": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "checker": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "calls_today": 5,
+    "call_limit": 60
+  },
+  "notes": [
+    "concept.yaml has no setting field; the place and period are still open",
+    "model call failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120.0)"
+  ],
+  "files": [
+    "output.md",
+    "meta.json"
+  ],
+  "setting_kind": "secondary world (invented places and rules)",
+  "search": {
+    "adapter": "stub",
+    "details": {
+      "adapter": "stub",
+      "canned_results": 0,
+      "queries": 0
+    },
+    "queries": [
+      "A burned-out city clerk inherits a failing apiary in a village that has fallen off every map. cozy fantasy daily life details",
+      "cozy fantasy vocabulary period words",
+      "cozy fantasy setting common mistakes"
+    ],
+    "results": [],
+    "count": 0
+  },
+  "invented_details": "model proposals are drafts until checked against the world rules",
+  "status": "done",
+  "finished_at": "2026-12-01T12:06:20+00:00",
+  "calls": {
+    "run": 1,
+    "today": 6,
+    "limit": 60
+  }
+}

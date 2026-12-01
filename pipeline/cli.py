@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import requests
 import sys
 from pathlib import Path
 from typing import Sequence
@@ -532,6 +533,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         LinterError,
         ledger.LedgerError,
         ledger.RulesError,
+        requests.exceptions.RequestException,
     ) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

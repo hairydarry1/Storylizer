@@ -1,0 +1,82 @@
+{
+  "stage": "05-premise_inversion",
+  "skill": "premise_inversion",
+  "model_tier": "planner",
+  "human_gate": null,
+  "approved": false,
+  "started_at": "2026-12-01T12:06:20+00:00",
+  "adapter": {
+    "adapter": "openai_compatible",
+    "tiers": {
+      "planner": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "writer": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "checker": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "calls_today": 6,
+    "call_limit": 60
+  },
+  "notes": [
+    "model call failed: model request to https://generativelanguage.googleapis.com/v1beta/openai failed: HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  ],
+  "files": [
+    "output.md",
+    "meta.json"
+  ],
+  "genre": "cozy fantasy",
+  "expectations": [
+    "the community is the real subject, and the victim is an outsider or a nuisance",
+    "the amateur sleuth has a trade that gives access to secrets",
+    "violence stays off the page and order is restored",
+    "food, weather and small-town routine carry the comfort",
+    "a secondary world with rules the reader can learn",
+    "a chosen or unlikely figure gains access to power",
+    "a journey or contest tests what the power costs",
+    "the world is saved or changed by a sacrifice"
+  ],
+  "flips": [
+    {
+      "expectation": "the community is the real subject, and the victim is an outsider or a nuisance",
+      "flip": "Give the power to the wrong person: the one who should deliver this is the one who cannot."
+    },
+    {
+      "expectation": "the amateur sleuth has a trade that gives access to secrets",
+      "flip": "Make the expected outcome the failure state: getting it is what ruins the plan."
+    }
+  ],
+  "keeps": [
+    "violence stays off the page and order is restored",
+    "food, weather and small-town routine carry the comfort",
+    "a secondary world with rules the reader can learn",
+    "a chosen or unlikely figure gains access to power",
+    "a journey or contest tests what the power costs",
+    "the world is saved or changed by a sacrifice"
+  ],
+  "premise": "A burned-out city clerk inherits a failing apiary in a village that has fallen off every map.",
+  "market_comparison": {
+    "found": false,
+    "source": "stages/02-market_research/output.md",
+    "comparables": []
+  },
+  "status": "done",
+  "finished_at": "2026-12-01T12:06:57+00:00",
+  "calls": {
+    "run": 1,
+    "today": 7,
+    "limit": 60
+  }
+}

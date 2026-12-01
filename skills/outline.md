@@ -107,6 +107,7 @@ file is deleted only when the stage completes. `rules_additions.json` uses the
 - Do not make the protagonist a spectator in more than 30% of resolution beats.
 - Do not let the tension curve only rise or only fall.
 - Do not add a rules entry that overwrites or contradicts `rules.json`.
+- Do not output filenames or code fences referencing `output.md` or `meta.json`.
 
 ## Self-check
 

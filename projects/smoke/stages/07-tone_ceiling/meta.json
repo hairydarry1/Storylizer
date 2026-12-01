@@ -1,0 +1,51 @@
+{
+  "stage": "07-tone_ceiling",
+  "skill": "tone_ceiling",
+  "model_tier": "planner",
+  "human_gate": null,
+  "approved": false,
+  "started_at": "2026-12-01T12:07:44+00:00",
+  "adapter": {
+    "adapter": "openai_compatible",
+    "tiers": {
+      "planner": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "writer": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "checker": {
+        "adapter": "openai_compatible",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-3.8-flash",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    },
+    "calls_today": 8,
+    "call_limit": 60
+  },
+  "notes": [
+    "model call failed: model request to https://generativelanguage.googleapis.com/v1beta/openai failed: HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  ],
+  "files": [
+    "output.md",
+    "meta.json"
+  ],
+  "tone_dial": 1,
+  "label": "warm",
+  "ceiling": "Danger can be on the page, but the story allows one real loss and no lingering graphic injury; comfort is earned, not guaranteed.",
+  "per_chapter": "one serious setback and one recovery; the middle cannot be all emergency",
+  "status": "done",
+  "finished_at": "2026-12-01T12:08:17+00:00",
+  "calls": {
+    "run": 1,
+    "today": 9,
+    "limit": 60
+  }
+}
