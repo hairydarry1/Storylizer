@@ -22,6 +22,8 @@ decide whether the delta is applied.
 
 Python 3.11+, plus `pyyaml`, `requests` and `pytest`. Nothing else.
 
+Copy `config.example.yaml` to `config.yaml` to set up your LLM providers.
+
 ```bash
 pip install -e .        # gives you the `story` command
 python -m pytest        # 399 tests

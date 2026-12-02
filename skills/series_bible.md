@@ -105,3 +105,5 @@ and the initial `ledger.json`, and the model only adds prose.
 - Every exit points at a location in the graph, and the start location is in the graph.
 - `ledger.json` has exactly one entity per character in `cast.json`, at the start location.
 - Every missing upstream stage appears in `meta.json` notes.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- Every missing upstream stage appears in `meta.json` notes.

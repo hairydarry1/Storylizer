@@ -85,3 +85,5 @@ targets, a dialogue subtext guide, and the banned-phrase list the writer and lin
 - The dialogue subtext guide is concrete enough to check a page against.
 - The banned list is read from the table, and a missing table is created and noted.
 - Sentence and paragraph targets trace to `craft_targets.json` when it exists.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- Sentence and paragraph targets trace to `craft_targets.json` when it exists.

@@ -93,3 +93,5 @@ make. Research depth is set by the concept's genre and must-avoid list.
 - The sensory palette has all five senses plus a local detail.
 - Invented details are labelled.
 - No Amazon URL appears in the output.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- No Amazon URL appears in the output.

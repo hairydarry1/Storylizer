@@ -88,3 +88,5 @@ summarises the cast in prose for a human reader.
 - Ages, genders and temperaments vary.
 - No IQ field exists at any depth.
 - The JSON parses and the pipeline's schema validation passes.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The JSON parses and the pipeline's schema validation passes.

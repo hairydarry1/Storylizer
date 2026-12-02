@@ -1,0 +1,36 @@
+# Storylizer configuration (see BUILD_SPEC.md section 6)
+
+seed: 20261106
+chaos_dial: 1
+
+adapters:
+  llm:
+    type: echo
+    options:
+      echo: true
+      timeout: 300
+      response: "..."
+
+  search:
+    type: stub
+    options:
+      timeout: 300
+      retries: 5
+      backoff: 3
+      max_backoff: 60
+      results: []
+
+gates:
+  linter:
+    repeated_phrase_lengths: [3, 4, 5]
+    repeated_phrase_min_count: 3
+    overused_word_min_count: 6
+    overused_word_per_1000: 8
+    tic_words: ["just", "really", "very", "suddenly", "somehow", "actually", "quite", "almost", "only", "even", "still", "then"]
+    tic_min_count: 3
+    tic_per_1000: 5
+    uniform_sentence_stdev: 2.5
+    uniform_min_sentences: 8
+    paragraph_opener_words: 1
+    paragraph_opener_min_count: 3
+    banned_phrase_min_count: 1

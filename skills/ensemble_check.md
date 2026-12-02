@@ -77,3 +77,5 @@ The stage's `meta.json` records `status: failed` when anything is flagged, with 
 - An unusable checker reply appears in the report as a note.
 - A flagged cast leaves the stage failed, not silently done.
 - A human gate is never passed automatically.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- A human gate is never passed automatically.

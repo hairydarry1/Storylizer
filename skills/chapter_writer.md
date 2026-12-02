@@ -121,3 +121,5 @@ scope, per-chapter status (`accepted` or `needs_revision`), writer/checker calls
 - The summary in `summaries.json` belongs to the accepted chapter and matches its report.
 - A failed chapter has `needs_revision` in `meta.json` and a report, and the ledger is unchanged.
 - A rerun makes no call for an accepted chapter and resumes at the first unfinished one.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- A rerun makes no call for an accepted chapter and resumes at the first unfinished one.

@@ -92,3 +92,5 @@ queries, result count and results), and `whats_missing`.
 - The gap sheet has at least one item even when the evidence is thin.
 - Search queries are recorded in meta and results are capped.
 - The draft synthesis does not introduce a comparable that is absent from the evidence.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The draft synthesis does not introduce a comparable that is absent from the evidence.

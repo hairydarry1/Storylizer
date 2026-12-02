@@ -78,3 +78,5 @@ scene count. The writer never starts a scene without knowing what changes in it.
 - Goal and turn differ in every scene.
 - The scene count matches `craft_targets.json` when the file is present.
 - A failed reply leaves no `cards.json` behind.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- A failed reply leaves no `cards.json` behind.

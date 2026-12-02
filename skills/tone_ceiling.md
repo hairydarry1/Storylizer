@@ -90,3 +90,5 @@ budget. The exact `- conflict ceiling:` line is what stage 8 extracts.
 - The off-the-table list is concrete enough to check a scene against.
 - Per-chapter setbacks and recoveries are both present.
 - The assumption is recorded when the dial was missing.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The assumption is recorded when the dial was missing.

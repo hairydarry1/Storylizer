@@ -88,3 +88,5 @@ reads the central question from here.
 - The emotional arc changes the protagonist, not just the situation.
 - The premise names a want, an obstacle and a cost.
 - The central question is one sentence.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The central question is one sentence.

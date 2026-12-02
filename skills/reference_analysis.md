@@ -86,3 +86,5 @@ only snippets were used.
 - The set-piece list is genre-level, not a copy of one book's scenes.
 - Missing upstream stages are named in the notes, not silently invented.
 - The output contains no Amazon URL.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The output contains no Amazon URL.

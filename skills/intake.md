@@ -85,3 +85,5 @@ note when there was one.
 - The tone dial has both a number and its label.
 - A model failure leaves a note, not a failed stage.
 - Rerunning does not change the deterministic sections.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- Rerunning does not change the deterministic sections.

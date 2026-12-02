@@ -88,3 +88,5 @@ not just the decoration.
 - Two or three flips are chosen, not all of them.
 - The market comparison names every recorded comparable or says stage 2 is pending.
 - The one-line premise could be rejected on its own merits.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- The one-line premise could be rejected on its own merits.

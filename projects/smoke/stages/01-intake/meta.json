@@ -4,7 +4,7 @@
   "model_tier": "planner",
   "human_gate": null,
   "approved": false,
-  "started_at": "2026-12-01T11:57:37+00:00",
+  "started_at": "2026-12-01T12:59:00+00:00",
   "adapter": {
     "adapter": "openai_compatible",
     "tiers": {
@@ -23,15 +23,13 @@
       "checker": {
         "adapter": "openai_compatible",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.6-flash",
         "api_key_env": "GEMINI_API_KEY"
       }
     },
-    "calls_today": 2
+    "calls_today": 10
   },
-  "notes": [
-    "model call failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120.0)"
-  ],
+  "notes": [],
   "files": [
     "output.md",
     "meta.json"
@@ -41,10 +39,10 @@
   ],
   "tone_dial": 1,
   "status": "done",
-  "finished_at": "2026-12-01T11:59:42+00:00",
+  "finished_at": "2026-12-01T12:59:37+00:00",
   "calls": {
     "run": 1,
-    "today": 3,
+    "today": 11,
     "limit": null
   }
 }

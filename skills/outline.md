@@ -121,3 +121,5 @@ file is deleted only when the stage completes. `rules_additions.json` uses the
 - `rules_additions.json` only contains new ids, and every recipe ingredient and exit target
   exists in the merged rules.
 - Every missing upstream stage is a note.
+- Do not output filenames or code fences referencing output.md or meta.json.
+- Every missing upstream stage is a note.

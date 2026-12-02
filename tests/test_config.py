@@ -65,7 +65,7 @@ def test_missing_llm_adapter_is_a_story_error(tmp_path):
 
 
 def test_shipped_config_is_valid_and_uses_a_safe_adapter():
-    config = runner.load_config(REPO_ROOT)
+    config = runner.load_config(REPO_ROOT, path=REPO_ROOT / "config.example.yaml")
 
     assert config.seed == 20261106
     assert 0 <= config.chaos_dial <= 3
